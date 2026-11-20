@@ -6,6 +6,7 @@ from IPython.display import Audio
 
 from src.configuration import configure_microphones, load_config
 from src.acquisition import load_recordings
+from src. estimation import estimate_tdoa, estimate_distance
 
 def main():
     command = sys.argv[1]
@@ -30,16 +31,11 @@ def main():
         x = wavfile.read("Recordings/refsignal.wav")[1]
         y = load_recordings(car_positions)
 
-
+        print(y[0].shape)
+        
 
     else:
         print(f"Unknown command: {command}")
-
-
-
-
-
-
 
 
 if __name__ == "__main__":
