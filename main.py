@@ -6,6 +6,7 @@ from IPython.display import Audio
 
 from src.configuration import configure_microphones, load_config
 from src.acquisition import load_recordings
+from src.pre_processing import pulse_isolation
 from src. estimation import estimate_tdoa, estimate_distance
 
 def main():
@@ -19,9 +20,10 @@ def main():
 
         mic_positions = config["mic_positions"]
         car_positions = config["car_positions"]
-        #car_height = config["car_height"]
-        #speed_of_sound = config["speed_of_sound"]
-        #sample_rate = config["sample_rate"]
+        beacon_frequency = config["beacon_frequency"]
+        car_height = config["car_height"]
+        speed_of_sound = config["speed_of_sound"]
+        sample_rate = config["sample_rate"]
 
 
         print("Starting position tracking...")
@@ -31,8 +33,35 @@ def main():
         x = wavfile.read("Recordings/refsignal.wav")[1]
         y = load_recordings(car_positions)
 
-        print(y[0].shape)
-        
+        x_crop, y_crop = pulse_isolation(x, y[0], 0.2, beacon_frequency, sample_rate)
+
+        t = np.arange(y_crop.shape[1]) / sample_rate
+
+        plt.figure(figsize=(12, 8))
+
+        # Reference signal
+        plt.subplot(6, 1, 1)
+        plt.plot(np.arange(len(x_crop)) / sample_rate, x_crop)
+        plt.title("Reference Signal")
+        plt.grid(True)
+
+        # Five microphone recordings
+        for i in range(y_crop.shape[0]):
+            plt.subplot(6, 1, i + 2)
+            plt.plot(t, y_crop[i])
+            plt.title(f"Microphone {i}")
+            plt.grid(True)
+
+        plt.xlabel("Time (s)")
+        plt.tight_layout()
+        plt.show()
+
+        tdoa = estimate_tdoa(x_crop, y_crop, 5000, 0.01, sample_rate)
+        print(tdoa)
+
+
+
+
 
     else:
         print(f"Unknown command: {command}")
