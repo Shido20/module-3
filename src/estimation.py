@@ -2,7 +2,7 @@ import numpy as np
 from scipy.fft import fft, ifft
 
 def estimate_tdoa(x, y, Lhat, alpha, sample_rate): # for x*h = y, return h
-    tdoa = []
+    toa = []
 
     N = max(len(x), y.shape[1]) + Lhat
 
@@ -26,7 +26,11 @@ def estimate_tdoa(x, y, Lhat, alpha, sample_rate): # for x*h = y, return h
         # Delay in seconds
         delay = np.argmax(np.abs(h)) / sample_rate
 
-        tdoa.append(delay)
+        toa.append(delay)
+
+    earliest_arrival = np.argmin(toa)
+
+    tdoa = toa - toa[earliest_arrival]
 
     return np.array(tdoa)
 
