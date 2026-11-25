@@ -34,9 +34,3 @@ def estimate_tdoa(x, y, Lhat, alpha, sample_rate): # for x*h = y, return h
 
     return np.array(tdoa)
 
-def estimate_distance(tdoa, speed_of_sound, car_height):
-    distance = speed_of_sound * tdoa
-    distance_proj = np.sqrt(distance**2 - car_height**2)
-
-    return distance_proj
-

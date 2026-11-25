@@ -3,7 +3,7 @@ import scipy as sp
 import matplotlib.pyplot as plt
 from scipy.optimize import least_squares
 
-def position(tdoa, mic_position, car_height, speed_of_sound):
+def locate(tdoa, mic_position, car_height, speed_of_sound):
     reference_microphone = np.argmin(tdoa)
     d = speed_of_sound * tdoa
 

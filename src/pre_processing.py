@@ -16,7 +16,7 @@ def pulse_isolation(x, y, threshold, beacon_frequency, sample_rate):
     pulse_start = []
     y_crop = []
 
-    half_window = int(sample_rate / (10*beacon_frequency))
+    half_window = int(sample_rate / (5*beacon_frequency))
 
     x_norm = x / np.max(np.abs(x))
     indices = np.where(np.abs(x_norm) > threshold)[0]

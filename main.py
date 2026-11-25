@@ -7,8 +7,8 @@ from IPython.display import Audio
 from src.configuration import configure_microphones, load_config
 from src.acquisition import load_recordings
 from src.pre_processing import pulse_isolation
-from src. estimation import estimate_tdoa, estimate_distance
-from src.positioning import position
+from src. estimation import estimate_tdoa
+from src.positioning import locate
 
 def main():
     command = sys.argv[1]
@@ -31,7 +31,7 @@ def main():
         #print("Microphone positions:")
         #print(mic_positions)
 
-        x = wavfile.read("Recordings/refsignal.wav")[3]
+        x = wavfile.read("Recordings/refsignal.wav")[1]
         y = load_recordings(car_positions)
         x_crop, y_crop = pulse_isolation(x, y[1], 0.2, beacon_frequency, sample_rate)
 
@@ -58,9 +58,10 @@ def main():
         #plt.show()
 
         tdoa = estimate_tdoa(x_crop, y_crop, 5000, 0.01, sample_rate)
-        print(tdoa)
-        location = position(tdoa, mic_positions, car_height, speed_of_sound)
-        print(location)
+        print("tdoa: ", tdoa)
+        location = locate(tdoa, mic_positions, car_height, speed_of_sound)
+        
+        print("location: ", location)
 
     else:
         print(f"Unknown command: {command}")
