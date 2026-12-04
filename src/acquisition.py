@@ -2,7 +2,7 @@ from pathlib import Path
 import numpy as np
 from scipy.io import wavfile
 
-RECORDINGS_DIR = Path(__file__).resolve().parent.parent / "Recordings"
+RECORDINGS_DIR = Path(__file__).resolve().parent.parent / "Recordings" / "TestRecordings"
 
 
 def load_recordings(car_positions):
