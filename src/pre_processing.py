@@ -127,6 +127,10 @@ def pulse_isolation(x, y, threshold, beacon_frequency,
     # Common cropping window for all microphones
     y_crop = y[:, global_start:global_stop]
 
+    # A short reference is a single clean pulse: use it whole
+    if len(x) < y_crop.shape[1]:
+        return x, y_crop
+
     # Find a complete reference pulse
     ref_candidates = pulse_candidates(x, threshold)
 

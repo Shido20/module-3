@@ -31,7 +31,7 @@ def main():
         #print("Microphone positions:")
         #print(mic_positions)
 
-        x = wavfile.read("Recordings/TestRecordings/refsignal.wav")[1]
+        x = wavfile.read("Recordings/refsignal.wav")[1]
         y = load_recordings(car_positions)
         x_crop, y_crop = pulse_isolation(x, y[4], 0.2, beacon_frequency, sample_rate)
 
